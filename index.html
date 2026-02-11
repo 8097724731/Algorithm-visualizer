@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive Algorithm Visualizer - Learn 15 essential algorithms with stunning visualizations, explanations, and Python code">
+    <title>AlgoViz Pro | Interactive Algorithm Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ultra-premium.css">
+</head>
+
+<body>
+    <!-- Innovative Particle Background -->
+    <canvas id="particleCanvas" class="particle-bg"></canvas>
+
+    <!-- Innovative Login Screen -->
+    <div id="loginScreen" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">AlgoViz<span class="pro">Pro</span></span>
+                </div>
+                <h2>Welcome Back, Engineer</h2>
+                <p>Sign in to continue your journey into algorithms</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username / Email</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-login">
+                    <span>Unlock Pro Access</span>
+                    <span class="btn-shimmer"></span>
+                </button>
+            </form>
+            <div class="social-login">
+                <p>Or continue with</p>
+                <div class="social-icons">
+                    <button class="social-btn">G</button>
+                    <button class="social-btn">GH</button>
+                    <button class="social-btn">LI</button>
+                </div>
+            </div>
+            <div class="login-footer">
+                <p>New to AlgoViz? <a href="#">Create Account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden initially for demo, or overlay logic) -->
+    <div id="mainApp" style="display: none;">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">AlgoViz<span class="pro">Pro</span></span>
+                </a>
+                <div class="nav-links">
+                    <button id="audioToggle" class="audio-toggle">
+                        <span id="audioStatus">🔊 Sound OFF</span>
+                    </button>
+                    <a href="#algorithms" class="nav-link">Algorithms</a>
+                    <a href="#visualizer" class="nav-link">Visualizer</a>
+                    <a href="#learn" class="nav-link">Learn</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero" id="home">
+            <div class="hero-content">
+                <div class="badge">✨ 15 Essential Algorithms</div>
+                <h1 class="hero-title">
+                    Master Algorithms with
+                    <span class="gradient-text">Interactive Visualizations</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Explore searching, sorting, graph algorithms, and dynamic programming with beautiful animations,
+                    detailed explanations, and production-ready Python code.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-3d btn-primary" onclick="scrollToSection('algorithms')">
+                        <span class="btn-content">
+                            <span class="btn-icon">🚀</span>
+                            Start Learning
+                        </span>
+                    </button>
+                    <button class="btn-3d btn-secondary" onclick="scrollToSection('visualizer')">
+                        <span class="btn-content">
+                            <span class="btn-icon">▶️</span>
+                            View Demo
+                        </span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Algorithms</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Visualizations</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Interactive</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Algorithm Categories -->
+        <section class="categories" id="algorithms">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">📚 Categories</span>
+                    <h2 class="section-title">Choose Your Algorithm</h2>
+                    <p class="section-subtitle">Select a category to explore different algorithms with interactive
+                        visualizations</p>
+                </div>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="searching">
+                        <span class="tab-icon">🔍</span>
+                        Searching
+                    </button>
+                    <button class="tab-btn" data-category="sorting">
+                        <span class="tab-icon">📊</span>
+                        Sorting
+                    </button>
+                    <button class="tab-btn" data-category="graph">
+                        <span class="tab-icon">🕸️</span>
+                        Graph
+                    </button>
+                    <button class="tab-btn" data-category="dp">
+                        <span class="tab-icon">🧠</span>
+                        Dynamic Programming
+                    </button>
+                </div>
+
+                <!-- Algorithm Cards Grid -->
+                <div class="algorithms-grid" id="algorithmsGrid">
+                    <!-- Cards will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualizer Section -->
+        <section class="visualizer-section" id="visualizer">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">🎬 Live Demo</span>
+                    <h2 class="section-title">Algorithm Visualizer</h2>
+                    <p class="section-subtitle">Watch algorithms work step by step with beautiful animations</p>
+                </div>
+
+                <div class="visualizer-container">
+                    <div class="visualizer-header">
+                        <div class="algo-selector">
+                            <select id="algoSelect" class="algo-dropdown">
+                                <optgroup label="Searching">
+                                    <option value="binary">Binary Search</option>
+                                    <option value="linear">Linear Search</option>
+                                </optgroup>
+                                <optgroup label="Sorting">
+                                    <option value="bubble">Bubble Sort</option>
+                                    <option value="selection">Selection Sort</option>
+                                    <option value="insertion">Insertion Sort</option>
+                                    <option value="merge">Merge Sort</option>
+                                    <option value="quick">Quick Sort</option>
+                                    <option value="heap">Heap Sort</option>
+                                </optgroup>
+                                <optgroup label="Pathfinding (Grid)">
+                                    <option value="astar">A* Search (Grid)</option>
+                                    <option value="dijkstra_grid">Dijkstra (Grid)</option>
+                                </optgroup>
+                                <optgroup label="Graph Algorithms (Nodes)">
+                                    <option value="bfs">Breadth First Search</option>
+                                    <option value="dfs">Depth First Search</option>
+                                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                                    <option value="bellman">Bellman-Ford Algorithm</option>
+                                    <option value="kruskal">Kruskal's Algorithm</option>
+                                    <option value="prim">Prim's Algorithm</option>
+                                </optgroup>
+                                <optgroup label="Dynamic Programming">
+                                    <option value="fibonacci">Fibonacci (DP)</option>
+                                    <option value="knapsack">Knapsack Problem</option>
+                                    <option value="lcs">Longest Common Subsequence</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Enhanced Speed Control -->
+                        <div class="speed-control-panel">
+                            <div class="speed-header">
+                                <span class="speed-icon">⚡</span>
+                                <label>Animation Speed</label>
+                            </div>
+                            <div class="speed-slider-container">
+                                <span class="speed-label slow">🐢 Slow</span>
+                                <input type="range" id="speedSlider" class="speed-slider" min="1" max="10" value="5">
+                                <span class="speed-label fast">🚀 Fast</span>
+                            </div>
+                            <div class="speed-value-display">
+                                <span class="speed-value" id="speedValue">5x</span>
+                                <span class="speed-ms" id="speedMs">~200ms delay</span>
+                            </div>
+                            <div class="speed-presets">
+                                <button class="speed-preset" data-speed="1">1x</button>
+                                <button class="speed-preset" data-speed="3">3x</button>
+                                <button class="speed-preset active" data-speed="5">5x</button>
+                                <button class="speed-preset" data-speed="8">8x</button>
+                                <button class="speed-preset" data-speed="10">10x</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Input Panel -->
+                    <div class="input-panel" id="inputPanel">
+                        <!-- Row 1: Array Size & Generate -->
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>📏 Array Size:</label>
+                                <input type="number" id="arraySizeInput" class="size-input" value="15" min="5" max="50"
+                                    step="1">
+                            </div>
+                            <div class="input-group">
+                                <label>📊 Or Enter Custom Array:</label>
+                                <input type="text" id="arrayInput" class="array-input"
+                                    placeholder="64, 34, 25, 12, 22, 11, 90">
+                            </div>
+                            <button class="btn-3d btn-generate" id="generateBtn">
+                                <span class="btn-content">🎲 Generate Array</span>
+                            </button>
+                        </div>
+
+                        <!-- Row 2: Target Value (Always Visible) -->
+                        <div class="input-row target-row">
+                            <div class="input-group target-group">
+                                <label>🎯 Target Value to Find/Highlight:</label>
+                                <input type="number" id="searchTarget" class="target-input" placeholder="Enter target"
+                                    value="">
+                                <span class="target-hint">Set after generating array - algorithm will find this!</span>
+                            </div>
+                            <div class="target-suggestions" id="targetSuggestions">
+                                <!-- Will show suggestions from generated array -->
+                            </div>
+                        </div>
+
+                        <!-- Row 3: DP Specific Inputs -->
+                        <div class="input-row dp-row" id="dpInputRow" style="display: none;">
+                            <div class="input-group">
+                                <label>🔢 Fibonacci N:</label>
+                                <input type="number" id="dpInput" class="dp-input" value="10" min="1" max="30">
+                            </div>
+                            <div class="input-group" id="lcsGroup" style="display: none;">
+                                <label>📝 String 1:</label>
+                                <input type="text" id="lcsString1" class="lcs-input" value="ABCDGH">
+                            </div>
+                            <div class="input-group" id="lcsGroup2" style="display: none;">
+                                <label>📝 String 2:</label>
+                                <input type="text" id="lcsString2" class="lcs-input" value="AEDFHR">
+                            </div>
+                            <div class="input-group" id="knapsackGroup" style="display: none;">
+                                <label>🎒 Knapsack Capacity:</label>
+                                <input type="number" id="knapsackCapacity" class="knapsack-input" value="7" min="1"
+                                    max="50">
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Graph Specific -->
+                        <div class="input-row graph-row" id="graphInputRow" style="display: none;">
+                            <div class="input-group">
+                                <label>🕸️ Number of Nodes:</label>
+                                <input type="number" id="graphNodes" class="graph-input" value="6" min="4" max="10">
+                            </div>
+                            <div class="input-group">
+                                <label>🎯 Start Node:</label>
+                                <select id="startNode" class="node-select">
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>🏁 End Node (for path):</label>
+                                <select id="endNode" class="node-select">
+                                    <option value="F">F</option>
+                                    <option value="E">E</option>
+                                    <option value="D">D</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="visualization-area" id="vizArea">
+                        <div id="gridContainer" class="grid-container" style="display: none;"></div>
+                        <div class="viz-placeholder">
+                            <span class="viz-icon">🎯</span>
+                            <p>1️⃣ Set array size → 2️⃣ Generate → 3️⃣ Set target → 4️⃣ Run!</p>
+                        </div>
+                    </div>
+
+                    <!-- Premium 3D Button Controls -->
+                    <div class="visualizer-controls">
+                        <button class="btn-3d btn-run" id="runBtn">
+                            <span class="btn-content">
+                                <span class="btn-icon">▶️</span>
+                                <span class="btn-text">Run Algorithm</span>
+                            </span>
+                        </button>
+                        <button class="btn-3d btn-step" id="stepBtn">
+                            <span class="btn-content">
+                                <span class="btn-icon">⏭️</span>
+                                <span class="btn-text">Step</span>
+                            </span>
+                        </button>
+                        <button class="btn-3d btn-pause" id="pauseBtn">
+                            <span class="btn-content">
+                                <span class="btn-icon">⏸️</span>
+                                <span class="btn-text">Pause</span>
+                            </span>
+                        </button>
+                        <button class="btn-3d btn-reset" id="resetBtn">
+                            <span class="btn-content">
+                                <span class="btn-icon">🔄</span>
+                                <span class="btn-text">Reset</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="viz-info">
+                        <div class="info-card">
+                            <span class="info-label">Comparisons</span>
+                            <span class="info-value" id="comparisons">0</span>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-label">Swaps</span>
+                            <span class="info-value" id="swaps">0</span>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-label">Time</span>
+                            <span class="info-value" id="timeElapsed">0ms</span>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-label">Status</span>
+                            <span class="info-value status-ready" id="status">Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algorithm Details Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal" id="algoModal">
+                <button class="modal-close" id="modalClose">×</button>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span class="modal-icon" id="modalIcon">📊</span>
+                        <h2 class="modal-title" id="modalTitle">Algorithm Name</h2>
+                        <div class="modal-complexity" id="modalComplexity">
+                            <span class="complexity-badge time">Time: O(n)</span>
+                            <span class="complexity-badge space">Space: O(1)</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-tabs">
+                        <button class="modal-tab active" data-tab="explanation">📖 Explanation</button>
+                        <button class="modal-tab" data-tab="visualization">🎬 Visualization</button>
+                        <button class="modal-tab" data-tab="code">💻 Python Code</button>
+                    </div>
+
+                    <div class="modal-tab-content active" id="explanationTab">
+                        <div class="explanation-content" id="explanationContent">
+                            <!-- Explanation content -->
+                        </div>
+                    </div>
+
+                    <div class="modal-tab-content" id="visualizationTab">
+                        <div class="modal-viz-area" id="modalVizArea">
+                            <!-- Modal visualization -->
+                        </div>
+                        <div class="modal-viz-controls">
+                            <button class="btn-3d btn-small" id="modalGenerate">🎲 Generate</button>
+                            <button class="btn-3d btn-small btn-run" id="modalRun">▶️ Run</button>
+                            <button class="btn-3d btn-small" id="modalReset">🔄 Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="modal-tab-content" id="codeTab">
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span class="code-lang">🐍 Python</span>
+                                <button class="copy-btn" id="copyBtn">📋 Copy Code</button>
+                            </div>
+                            <pre class="code-block"><code id="codeContent"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learn Section -->
+        <section class="learn-section" id="learn">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">🎓 Learn</span>
+                    <h2 class="section-title">Master Algorithm Concepts</h2>
+                    <p class="section-subtitle">Understand the theory behind each algorithm category</p>
+                </div>
+
+                <div class="learn-grid">
+                    <div class="learn-card">
+                        <div class="learn-icon">🔍</div>
+                        <h3>Searching Algorithms</h3>
+                        <p>Learn how to efficiently find elements in collections. From simple linear search to the
+                            powerful
+                            binary search for sorted data.</p>
+                        <ul class="learn-list">
+                            <li>Binary Search - O(log n)</li>
+                            <li>Linear Search - O(n)</li>
+                        </ul>
+                    </div>
+                    <div class="learn-card">
+                        <div class="learn-icon">📊</div>
+                        <h3>Sorting Algorithms</h3>
+                        <p>Discover different approaches to arrange data. Compare simple O(n²) algorithms with efficient
+                            O(n
+                            log n) divide-and-conquer methods.</p>
+                        <ul class="learn-list">
+                            <li>Bubble, Selection, Insertion - O(n²)</li>
+                            <li>Merge, Quick, Heap - O(n log n)</li>
+                        </ul>
+                    </div>
+                    <div class="learn-card">
+                        <div class="learn-icon">🕸️</div>
+                        <h3>Graph Algorithms</h3>
+                        <p>Explore networks and relationships. From basic traversals to finding shortest paths and
+                            minimum
+                            spanning trees.</p>
+                        <ul class="learn-list">
+                            <li>BFS & DFS - Graph Traversal</li>
+                            <li>Dijkstra, Bellman-Ford - Shortest Path</li>
+                            <li>Kruskal, Prim - Minimum Spanning Tree</li>
+                        </ul>
+                    </div>
+                    <div class="learn-card">
+                        <div class="learn-icon">🧠</div>
+                        <h3>Dynamic Programming</h3>
+                        <p>Master the art of optimization. Break down complex problems into simpler subproblems and
+                            reuse
+                            solutions.</p>
+                        <ul class="learn-list">
+                            <li>Fibonacci Sequence</li>
+                            <li>0/1 Knapsack Problem</li>
+                            <li>Longest Common Subsequence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-text">AlgoViz<span class="pro">Pro</span></span>
+                    </div>
+                    <p class="footer-text">Interactive Algorithm Visualizer - Learn, Understand, Master</p>
+                    <div class="footer-links">
+                        <a href="#algorithms">Algorithms</a>
+                        <a href="#visualizer">Visualizer</a>
+                        <a href="#learn">Learn</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 AlgoViz Pro. Built with ❤️ for algorithm enthusiasts.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+    <script src="algorithms.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
